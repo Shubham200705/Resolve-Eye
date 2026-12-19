@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/*
+ * ResolveEye design tokens
+ * Brand: deep navy (trust, authority) + vivid blue (action) + emerald (resolution).
+ * Status colours use Tailwind's built-in palettes for consistency.
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-background: #f6f8fc;
+  --color-foreground: #0b1324;
+  --color-card: #ffffff;
+  --color-muted: #f0f3f9;
+  --color-muted-foreground: #5a6782;
+  --color-border: #e2e7f0;
+  --color-input: #d3dbe8;
+  --color-ring: #2f5bea;
+
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dbe5fe;
+  --color-brand-200: #bfd0fd;
+  --color-brand-300: #93b0fb;
+  --color-brand-400: #6088f6;
+  --color-brand-500: #3b67f0;
+  --color-brand-600: #2f5bea;
+  --color-brand-700: #2344c7;
+  --color-brand-800: #2139a1;
+  --color-brand-900: #1f347f;
+
+  --color-navy-950: #070d1f;
+  --color-navy-900: #0b1530;
+  --color-navy-800: #12204a;
+  --color-navy-700: #1b2d60;
+  --color-navy-600: #2a3f7a;
+
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-elevated: 0 10px 30px -12px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.05);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-navy-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(47 91 234 / 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
