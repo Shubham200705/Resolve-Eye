@@ -1,121 +1,78 @@
-import * as React from 'react';
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  DotsHorizontalIcon,
-} from '@radix-ui/react-icons';
-
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ButtonProps, buttonVariants } from '@/components/ui/button';
 
-const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
-  <nav
-    role="navigation"
-    aria-label="pagination"
-    className={cn('mx-auto flex w-full justify-center', className)}
-    {...props}
-  />
-);
-Pagination.displayName = 'Pagination';
+export function Pagination({
+  page,
+  pageCount,
+  basePath,
+  params,
+}: {
+  page: number;
+  pageCount: number;
+  basePath: string;
+  params: Record<string, string | undefined>;
+}) {
+  if (pageCount <= 1) return null;
+  const href = (p: number) => {
+    const sp = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => v && k !== 'page' && sp.set(k, v));
+    if (p > 1) sp.set('page', String(p));
+    const qs = sp.toString();
+    return qs ? `${basePath}?${qs}` : basePath;
+  };
+  const linkCls = 'inline-flex h-9 items-center gap-1 rounded-lg border border-border bg-white px-3 text-sm font-semibold transition hover:bg-muted';
+  return (
+    <nav className="mt-8 flex items-center justify-between gap-3" aria-label="Pagination">
+      {page > 1 ? (
+        <Link className={linkCls} href={href(page - 1)}>
+          <ChevronLeft className="size-4" /> Previous
+        </Link>
+      ) : (
+        <span className={cn(linkCls, 'pointer-events-none opacity-40')}>
+          <ChevronLeft className="size-4" /> Previous
+        </span>
+      )}
+      <span className="text-sm text-muted-foreground">
+        Page <strong className="text-foreground">{page}</strong> of {pageCount}
+      </span>
+      {page < pageCount ? (
+        <Link className={linkCls} href={href(page + 1)}>
+          Next <ChevronRight className="size-4" />
+        </Link>
+      ) : (
+        <span className={cn(linkCls, 'pointer-events-none opacity-40')}>
+          Next <ChevronRight className="size-4" />
+        </span>
+      )}
+    </nav>
+  );
+}
 
-const PaginationContent = React.forwardRef<
-  HTMLUListElement,
-  React.ComponentProps<'ul'>
->(({ className, ...props }, ref) => (
-  <ul
-    ref={ref}
-    className={cn('flex flex-row items-center gap-1', className)}
-    {...props}
-  />
-));
-PaginationContent.displayName = 'PaginationContent';
-
-const PaginationItem = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentProps<'li'>
->(({ className, ...props }, ref) => (
-  <li ref={ref} className={cn('', className)} {...props} />
-));
-PaginationItem.displayName = 'PaginationItem';
-
-type PaginationLinkProps = {
-  isActive?: boolean;
-} & Pick<ButtonProps, 'size'> &
-  React.ComponentProps<'a'>;
-
-const PaginationLink = ({
-  className,
-  isActive,
-  size = 'icon',
-  ...props
-}: PaginationLinkProps) => (
-  <a
-    aria-current={isActive ? 'page' : undefined}
-    className={cn(
-      buttonVariants({
-        variant: isActive ? 'outline' : 'ghost',
-        size,
-      }),
-      className
-    )}
-    {...props}
-  />
-);
-PaginationLink.displayName = 'PaginationLink';
-
-const PaginationPrevious = ({
-  className,
-  ...props
-}: React.ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Go to previous page"
-    size="default"
-    className={cn('gap-1 pl-2.5', className)}
-    {...props}
-  >
-    <ChevronLeftIcon className="h-4 w-4" />
-    <span>Previous</span>
-  </PaginationLink>
-);
-PaginationPrevious.displayName = 'PaginationPrevious';
-
-const PaginationNext = ({
-  className,
-  ...props
-}: React.ComponentProps<typeof PaginationLink>) => (
-  <PaginationLink
-    aria-label="Go to next page"
-    size="default"
-    className={cn('gap-1 pr-2.5', className)}
-    {...props}
-  >
-    <span>Next</span>
-    <ChevronRightIcon className="h-4 w-4" />
-  </PaginationLink>
-);
-PaginationNext.displayName = 'PaginationNext';
-
-const PaginationEllipsis = ({
-  className,
-  ...props
-}: React.ComponentProps<'span'>) => (
-  <span
-    aria-hidden
-    className={cn('flex h-9 w-9 items-center justify-center', className)}
-    {...props}
-  >
-    <DotsHorizontalIcon className="h-4 w-4" />
-    <span className="sr-only">More pages</span>
-  </span>
-);
-PaginationEllipsis.displayName = 'PaginationEllipsis';
-
-export {
-  Pagination,
-  PaginationContent,
-  PaginationLink,
-  PaginationItem,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationEllipsis,
-};
+export function FilterTabs({
+  tabs,
+  active,
+}: {
+  tabs: { label: string; href: string; value: string; count?: number }[];
+  active: string;
+}) {
+  return (
+    <div className="scrollbar-thin -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      {tabs.map((t) => (
+        <Link
+          key={t.value}
+          href={t.href}
+          className={cn(
+            'inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition',
+            active === t.value ? 'border-navy-900 bg-navy-900 text-white' : 'border-border bg-white text-muted-foreground hover:border-slate-300 hover:text-foreground',
+          )}
+        >
+          {t.label}
+          {t.count != null && (
+            <span className={cn('rounded-full px-1.5 text-xs', active === t.value ? 'bg-white/15' : 'bg-muted')}>{t.count}</span>
+          )}
+        </Link>
+      ))}
+    </div>
+  );
+}
