@@ -59,7 +59,7 @@ After that, admins promote other users from **Admin → Users**.
 npm run seed:demo
 ```
 
-The seed script needs `SUPABASE_SECRET_KEY` in `.env.local`. It creates realistic places in Bengaluru and Pune, plus 28 complaints that go through the real database functions and have spread-out timelines. As a result, three places have live Resolution Scores. All demo accounts use the password **`Resolve@2026`**:
+The seed script needs `SUPABASE_SECRET_KEY` in `.env.local`. It creates realistic places in Bengaluru and Pune, plus 28 complaints that go through the real database functions and have spread-out timelines. As a result, three places have live Resolution Scores
 
 | Role | Email |
 | --- | --- |
